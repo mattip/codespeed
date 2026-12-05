@@ -127,12 +127,12 @@ function updateGraphTitle(exes, enviros, bens, baseline, chart, chartTitles) {
             var suffix;
             if (moreCount === 0 && lessCount > 0) {
                 suffix = geomean < 1
-                    ? ' or <strong>' + (1 / geomean).toFixed(1) + '&times;</strong> faster'
-                    : ' or <strong>' + geomean.toFixed(1) + '&times;</strong> slower';
+                    ? ' or <strong>' + (1 / geomean).toFixed(2) + '&times;</strong> faster'
+                    : ' or <strong>' + geomean.toFixed(2) + '&times;</strong> slower';
             } else if (lessCount === 0 && moreCount > 0) {
                 suffix = geomean > 1
-                    ? ' or <strong>' + geomean.toFixed(1) + '&times;</strong> faster'
-                    : ' or <strong>' + (1 / geomean).toFixed(1) + '&times;</strong> slower';
+                    ? ' or <strong>' + geomean.toFixed(2) + '&times;</strong> faster'
+                    : ' or <strong>' + (1 / geomean).toFixed(2) + '&times;</strong> slower';
             } else {
                 suffix = ' relative to baseline';
             }

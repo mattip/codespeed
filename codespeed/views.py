@@ -375,10 +375,15 @@ def comparison(request):
                 try:
                     proj = Project.objects.get(name=exe_spec['project'])
                     exe = Executable.objects.get(name=exe_spec['name'], project=proj)
-                    for key in exekeys:
-                        if key.startswith(str(exe.id) + ":L:"):
-                            checkedexecutables.append(key)
-                            break
+                    prefix = str(exe.id) + ":L:"
+                    default_key = prefix + proj.default_branch
+                    if default_key in exekeys:
+                        checkedexecutables.append(default_key)
+                    else:
+                        for key in exekeys:
+                            if key.startswith(prefix):
+                                checkedexecutables.append(key)
+                                break
                 except (Executable.DoesNotExist, Project.DoesNotExist):
                     pass
         if (not checkedexecutables and

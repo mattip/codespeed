@@ -630,6 +630,15 @@ class TestComparison(TestCase):
         self.assertEqual(
             {b.source for b in _parse_ben_param('legacy')}, {'classic'})
 
+    @override_settings(DEF_EXECUTABLES=[
+        {'name': 'myexe O3 64bits', 'project': 'MyProject'}])
+    def test_default_executable_uses_default_branch(self):
+        # 'master' is listed before 'feature'; the default branch must win
+        Project.objects.filter(name='MyProject').update(default_branch='feature')
+        response = self.client.get(self.path)
+        self.assertEqual(response.context['checkedexecutables'],
+                         ['1:L:feature'])
+
     def test_benchmarks_grouped_by_source_with_several_sources(self):
         Benchmark.objects.create(name='float', source='pyperformance')
         response = self.client.get(self.path)
